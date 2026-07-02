@@ -1,0 +1,41 @@
+<div class="container">
+
+    <div class="weather-card">
+        <marquee>METEO DU JOUR !</marquee> 
+        <div class="input-group mb-3">
+            <input type="text" value="{{ cityName }}" [(ngModel)]="cityName" class="font-control search-input" placeholder="Entrer la localité"/>
+            <button class="btn btn-primary search-btn" (click)="loadData()">Recherche</button>
+        </div>
+
+        <div class="weather-info">
+            <img src="https://openweathermap.org/img/wn/{{ data.imageURL }}@2x.png" alt="weather-image" />
+            <div class="nomtemp">TEMPERATURE:</div>
+            <div class="temperature">{{ data.temp }} °C</div>
+            <div class="description">{{ data.description }}</div>
+        </div>
+        <div class="addition-info">
+            <div class="info-item">
+                <i class="fas fa-thermometer-half"></i>
+                <span class="label">T° ressentie:</span>
+                <span class="value"> {{ data.feelslike }} °C</span>
+            </div>
+           
+            <div class="info-item">
+                <i class="fas fa-tachometer-alt"></i>
+                <span class="label">Pression:</span>
+                <span class="value"> {{ data.pressure }} hPa</span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-tint"></i>
+                <span class="label">Humidité:</span>
+                <span class="value"> {{ data.humidity }} %</span>
+            </div>
+            <div class="info-item">
+                 <i class="fas fa-city"></i>
+                <span class="label">Ville:</span>
+                <span class="value"> {{ data.city }} </span>
+            </div>
+
+   
+</div>
+
